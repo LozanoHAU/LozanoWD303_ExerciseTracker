@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Exercise Tracker | Aaron Lozano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+
+  <body>
+    <main>
+      <h1 style="text-align: center;">Exercise Tracker</h1>
+
+      <form id="create-user-form" action="/api/users" method="post">
+        <h2>Create a New User</h2><br>
+         <div style="display:flex; gap:1rem; align-items:center; max-width:520px;">
+          <input id="uname" type="text" name="username" placeholder="username" required />
+          <div class="buttons" style="margin:0; display:flex; gap:0.5rem;">
+            <button type="submit" title="Create user" style="height:40px; width:90px; padding:0;margin-top:-15px;">Submit</button>
+            <br><button type="button" id="view-users-btn" style="height:40px; width:90px; padding:0;margin-top:-15px;" title="View all users">View Users</button>
+          </div>
+        </div>
+      </form>
+<br>
+      <form action="/api/users/:_id/exercises" id="exercise-form" method="post">
+        <h2>Add exercises</h2>
+        <p><code>POST /api/users/:_id/exercises</code></p>
+<br>
+        <div class="grid-inputs">
+          <input id="uid" type="text" name=":_id" placeholder=":_id" />
+          <input id="desc" type="text" name="description" placeholder="description*" />
+          <input id="dur" type="text" name="duration" placeholder="duration* (mins.)" />
+          <input id="date" type="text" name="date" placeholder="date (yyyy-mm-dd)" />
+        </div>
+
+        <div class="buttons">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+
+
+
+      <footer>
+        By <a href="https://github.com/LozanoHAU">Aaron Lozano</a>
+      </footer>
+    </main>
+
+    <script>
+      const exerciseForm = document.getElementById("exercise-form");
+      exerciseForm.addEventListener("submit", (e) => {
+        const userId = document.getElementById("uid").value;
+        if (userId && userId.trim() !== "") {
+          exerciseForm.action = `/api/users/${userId}/exercises`;
+        }
+      });
+
+      const viewUsersBtn = document.getElementById("view-users-btn");
+      viewUsersBtn.addEventListener("click", () => {
+        window.location.href = '/api/users';
+      });
+    </script>
+  </body>
+</html>
